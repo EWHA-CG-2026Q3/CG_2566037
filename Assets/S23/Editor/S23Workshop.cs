@@ -45,7 +45,7 @@ public static class S23Workshop
         }
         var mesh = new Mesh { name = name };
         mesh.SetVertices(vertices); mesh.SetUVs(0,uv); mesh.SetColors(colors);
-        mesh.SetTriangles(indices,0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
+        mesh.SetTriangles(indices,0); mesh.RecalculateNormals(); mesh.RecalculateTangents(); mesh.RecalculateBounds();
         return Save(mesh,name+".asset");
     }
 
@@ -74,6 +74,39 @@ public static class S23Workshop
         return Save(tex,"LeafVeins.asset");
     }
 
+    static float Relief(float u, float v)
+    {
+        float distance=Mathf.Abs(u-v);
+        float rib=Mathf.Abs(Mathf.Repeat((u+v)*3-distance*2,1)-.5f);
+        return .7f*Mathf.Exp(-distance*distance*1800)+.3f*Mathf.Exp(-rib*rib*500);
+    }
+
+    static Material LeafMaterial()
+    {
+        const int size=128;
+        var normal=new Texture2D(size,size,TextureFormat.RGBA32,false,true);
+        var ao=new Texture2D(size,size,TextureFormat.RGBA32,false,true);
+        float step=1f/(size-1);
+        for(int y=0;y<size;y++)
+        for(int x=0;x<size;x++)
+        {
+            float u=x*step,v=y*step;
+            float dx=Relief(u+step,v)-Relief(u-step,v);
+            float dy=Relief(u,v+step)-Relief(u,v-step);
+            Vector3 n=new Vector3(-dx,-dy,1).normalized;
+            normal.SetPixel(x,y,new Color(n.x*.5f+.5f,n.y*.5f+.5f,n.z*.5f+.5f,1));
+            ao.SetPixel(x,y,Color.white*Mathf.Lerp(.79f,1,Relief(u,v)));
+        }
+        normal.Apply(); ao.Apply();
+        var mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));
+        mat.SetTexture("_BaseMap",LeafTexture());
+        mat.SetTexture("_BumpMap",Save(normal,"LeafNormal.asset"));
+        mat.SetTexture("_OcclusionMap",Save(ao,"LeafOcclusion.asset"));
+        mat.EnableKeyword("_NORMALMAP"); mat.EnableKeyword("_OCCLUSIONMAP");
+        mat.SetFloat("_Cull",0); mat.SetFloat("_Smoothness",.22f);
+        return Save(mat,"Leaf.mat");
+    }
+
     [MenuItem("S23/Open Vine Pavilion")]
     public static void Build()
     {
@@ -96,8 +129,7 @@ public static class S23Workshop
         cover.transform.position=center; cover.transform.localScale=new Vector3(w,h,d);
         var leaf=Patch("LeafPatch",Vector3.zero,new Vector3(.6f,.12f,-.27f),
             new Vector3(.37f,.06f,.26f),new Vector3(1,.23f,0));
-        var foliage=Paint("Leaf",Color.white);
-        foliage.SetTexture("_MainTex",LeafTexture()); EditorUtility.SetDirty(foliage);
+        var foliage=LeafMaterial();
         var vine=new GameObject("Climbing Vine");
         var spline=vine.AddComponent<SplineContainer>();
         var stemMat=Paint("Stem",new Color(.29f,.48f,.17f));
