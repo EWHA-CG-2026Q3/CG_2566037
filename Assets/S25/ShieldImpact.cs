@@ -1,9 +1,16 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public sealed class ShieldImpact : MonoBehaviour
 {
-    readonly MaterialPropertyBlock impact = new MaterialPropertyBlock();
+    private MaterialPropertyBlock impact;
+
+    void Awake()
+    {
+        impact = new MaterialPropertyBlock();
+    }
+
     void Update()
     {
         var pointer = Pointer.current;
