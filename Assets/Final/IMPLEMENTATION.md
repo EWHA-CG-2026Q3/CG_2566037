@@ -469,6 +469,28 @@ L 키로 이름표를 활성화한 뒤 C 키를 누르면 평가 대상이 순�
 
 ## 9. 참고 자료 및 출처
 
+### 외부 이미지 및 텍스처 출처
+
+중간 프로젝트에서 사용한 일부 외부 이미지 텍스처를 기말 프로젝트에서도 재사용하였다.
+
+| 파일명 | 사용처 | 이미지명 및 출처 |
+|---|---|---|
+| images.jpeg | 나선 계단 표면 | [Shutterstock – Cool Black Stone Background](https://www.shutterstock.com/ko/image-illustration/image-cool-black-stone-background-114633040), 이미지 ID: 114633040 |
+| planet3.jpeg | 행성 표면 | [whothflukeisUranus – Planet X Texture V2, DeviantArt](https://www.deviantart.com/whothflukeisuranus/art/Planet-X-Texture-V2-1140513499) |
+| planet2.jpg | 행성 표면 | [NASA/JPL – Embedded Moons Sculpt Saturn's Rings (PIA23167)](https://www.jpl.nasa.gov/images/pia23167-embedded-moons-sculpt-saturns-rings/) |
+| earth.jpeg | 행성 표면 | [NASA Blue Marble – Land Shallow Topo 2048, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg) |
+| Plane_Ground02.png | 지면 | 수업 제공 Pavilion 에셋, Assets/ThirdParty/Pavilion/Textures/Plane_Ground02.png |
+
+#### 제작자 및 저작권 정보
+
+- Cool Black Stone Background: Shutterstock, 이미지 ID 114633040.
+- Planet X Texture V2: whothflukeisUranus, DeviantArt.
+- Embedded Moons Sculpt Saturn's Rings: NASA/JPL-Caltech/Space Science Institute. 2019년 6월 13일 공개.
+- Land Shallow Topo 2048: Reto Stöckli, Robert Simmon 및 NASA GSFC 연구진. 2002년 2월 11일 공개. Public Domain.
+- Plane_Ground02.png: 수업 프로젝트에 포함된 Pavilion 외부 에셋의 텍스처 재사용.
+
+위 이미지는 외부 텍스처로 사용하였으며 직접 제작한 이미지로 분류하지 않는다. 외부 이미지 텍스처와 별개로 오브젝트의 메시 생성, 변환, 조명 계산 및 그래픽스 효과를 구현하였다.
+
 ### 9.1. 강의자료
 
 - S17: 메시 모델링
