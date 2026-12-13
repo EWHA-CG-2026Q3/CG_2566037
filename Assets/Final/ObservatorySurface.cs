@@ -10,6 +10,9 @@ namespace Astral
         protected readonly List<Vector2> uv = new();
         protected readonly List<int> faces = new(), trim = new();
         Mesh preview;
+        Mesh collisionMesh;
+
+        protected virtual bool DoubleSidedCollision => false;
         volatile bool dirty;
         protected abstract void Construct();
         protected void OnValidate() => dirty = true;
@@ -18,9 +21,20 @@ namespace Astral
 
         protected void OnDisable()
         {
+            if (collisionMesh)
+            {
+                if (Application.isPlaying)
+                    Destroy(collisionMesh);
+                else
+                    DestroyImmediate(collisionMesh);
+            }
+
             if (!preview) return;
-            if (Application.isPlaying) Destroy(preview);
-            else DestroyImmediate(preview);
+
+            if (Application.isPlaying)
+                Destroy(preview);
+            else
+                DestroyImmediate(preview);
         }
 
         public void Rebuild()
@@ -41,7 +55,49 @@ namespace Astral
             preview.RecalculateTangents();
             preview.RecalculateBounds();
             GetComponent<MeshFilter>().sharedMesh = preview;
-            if (collider) collider.sharedMesh = preview;
+
+            if (collider)
+            {
+                if (DoubleSidedCollision)
+                {
+                    if (!collisionMesh)
+                    {
+                        collisionMesh = new Mesh
+                        {
+                            name = name + "_Collision",
+                            hideFlags = HideFlags.DontSave
+                        };
+                    }
+
+                    collisionMesh.Clear();
+
+                    var vertices = new List<Vector3>(points);
+                    var triangles = new List<int>(faces);
+
+                    int offset = points.Count;
+
+                    foreach (var p in points)
+                        vertices.Add(p * 0.998f);
+
+                    for (int i = 0; i < faces.Count; i += 3)
+                    {
+                        triangles.Add(faces[i] + offset);
+                        triangles.Add(faces[i + 2] + offset);
+                        triangles.Add(faces[i + 1] + offset);
+                    }
+
+                    collisionMesh.SetVertices(vertices);
+                    collisionMesh.SetTriangles(triangles, 0);
+                    collisionMesh.RecalculateBounds();
+
+                    collider.sharedMesh = collisionMesh;
+                }
+                else
+                {
+                    collider.sharedMesh = preview;
+                }
+            }
+
         }
 
         protected void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, bool gold = false)

@@ -2,8 +2,10 @@ using UnityEngine;
 
 namespace Astral
 {
+    [RequireComponent(typeof(MeshCollider))]
     public sealed class ObservatoryDome : ObservatorySurface
     {
+        protected override bool DoubleSidedCollision => true;
         [Min(1)] public float radius = 4.5f, height = 4;
         [Range(12,128)] public int columns = 48;
         [Range(4,64)] public int rows = 16;
