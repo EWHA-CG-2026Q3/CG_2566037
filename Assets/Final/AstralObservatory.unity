@@ -534,7 +534,6 @@ GameObject:
   - component: {fileID: 1051565245}
   - component: {fileID: 1051565244}
   - component: {fileID: 2110000007}
-  - component: {fileID: 2120000043}
   m_Layer: 0
   m_Name: PB_Telescope
   m_TagString: Untagged
@@ -11028,9 +11027,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1909726640}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d832204da57176439102fbb500fe8de, type: 3}
+  m_Script: {fileID: 11500000, guid: 4faf4469e5a955daa3de15c7955b3561, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ConstellationDrawer
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.SkyFigures
+  star: {fileID: 2100000, guid: 583754f5aaac5a94b332b327a8a4f07c, type: 2}
+  sphere: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!4 &1909726642
 Transform:
   m_ObjectHideFlags: 0
@@ -11370,6 +11371,7 @@ GameObject:
   - component: {fileID: 2100000043}
   - component: {fileID: 2100000044}
   - component: {fileID: 2100000045}
+  - component: {fileID: 2120000043}
   - component: {fileID: 2120000041}
   m_Layer: 0
   m_Name: StarBeaconPillars
@@ -11476,7 +11478,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Astral.ArmillaryArray
   gold: {fileID: 2100000, guid: 0c5aa0053cdf5ad2b73c6d96bd0b3cf6, type: 2}
-  ice: {fileID: 2100000, guid: 583754f5aaac5a94b332b327a8a4f07c, type: 2}
+  mirror: {fileID: 2100000, guid: 943b54bf319a5c768f52fc8213bce42d, type: 2}
   sphere: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!65 &2100000050
 BoxCollider:
@@ -11590,8 +11592,8 @@ MonoBehaviour:
   tour: {fileID: 2110000000}
   caption: "[기말] ⑥ 카메라 경로: 관측 투어"
   offset: {x: 0, y: 0, z: 0}
-  from: 2.1
-  until: 3.9
+  from: 27.5
+  until: 30
   row: 0
   anchor: 3
 --- !u!114 &2110000002
@@ -11609,7 +11611,7 @@ MonoBehaviour:
   tour: {fileID: 2110000000}
   caption: "[중간] ① 반복문 메시: 나선형 계단"
   offset: {x: 0, y: 7, z: -4}
-  from: 6
+  from: 6.25
   until: 8
   row: 1
   anchor: 0
@@ -11897,6 +11899,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 939b90e13c1c5de28f5d85974ce52fbf, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Astral.SummitReflection
+  ground:
+  - {fileID: 2130000002}
+  - {fileID: 2130000012}
+  - {fileID: 2130000022}
+  - {fileID: 2130000032}
 --- !u!114 &2120000030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11948,8 +11955,8 @@ MonoBehaviour:
   tour: {fileID: 2110000000}
   caption: "[기말] ⑤ 조명 2: 별빛 기둥의 Blinn-Phong과 발광"
   offset: {x: -5.694, y: 3.6, z: -21.25}
-  from: 0
-  until: 2.1
+  from: 2.65
+  until: 4.4
   row: 8
   anchor: 0
 --- !u!114 &2120000042
@@ -11967,8 +11974,8 @@ MonoBehaviour:
   tour: {fileID: 2110000000}
   caption: "[심화] 데칼: 천체 좌표판"
   offset: {x: 0, y: 0, z: 0}
-  from: 3.9
-  until: 6
+  from: 4.4
+  until: 6.25
   row: 9
   anchor: 0
 --- !u!114 &2120000043
@@ -11977,19 +11984,19 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1051565242}
+  m_GameObject: {fileID: 2100000040}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
   tour: {fileID: 2110000000}
-  caption: "[심화] 반사: 망원경의 황동 경통"
-  offset: {x: 0.45, y: 1.67, z: 0}
-  from: 27.5
-  until: 30
+  caption: "[심화] 반사: 혼천의 은색 거울 구체"
+  offset: {x: 0, y: 2.6, z: -22}
+  from: 0
+  until: 2.65
   row: 10
-  anchor: 0
+  anchor: 4
 --- !u!114 &2120000044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12009,6 +12016,266 @@ MonoBehaviour:
   until: 17.5
   row: 11
   anchor: 3
+--- !u!1 &2130000000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2130000001}
+  - component: {fileID: 2130000002}
+  m_Layer: 0
+  m_Name: Armillary Capture 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2130000001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130000000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.6, z: -22}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!215 &2130000002
+ReflectionProbe:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130000000}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Type: 0
+  m_Mode: 1
+  m_RefreshMode: 2
+  m_TimeSlicingMode: 0
+  m_Resolution: 512
+  m_UpdateFrequency: 0
+  m_BoxSize: {x: 6, y: 6, z: 6}
+  m_BoxOffset: {x: 0, y: 0, z: 0}
+  m_NearClip: 0.1
+  m_FarClip: 85
+  m_ShadowDistance: 25
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  m_IntensityMultiplier: 1.65
+  m_BlendDistance: 0.25
+  m_HDR: 1
+  m_BoxProjection: 0
+  m_RenderDynamicObjects: 1
+  m_UseOcclusionCulling: 1
+  m_Importance: 5
+  m_CustomBakedTexture: {fileID: 0}
+--- !u!1 &2130000010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2130000011}
+  - component: {fileID: 2130000012}
+  m_Layer: 0
+  m_Name: Armillary Capture 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2130000011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130000010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 22, y: 2.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!215 &2130000012
+ReflectionProbe:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130000010}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Type: 0
+  m_Mode: 1
+  m_RefreshMode: 2
+  m_TimeSlicingMode: 0
+  m_Resolution: 256
+  m_UpdateFrequency: 0
+  m_BoxSize: {x: 6, y: 6, z: 6}
+  m_BoxOffset: {x: 0, y: 0, z: 0}
+  m_NearClip: 0.1
+  m_FarClip: 85
+  m_ShadowDistance: 25
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  m_IntensityMultiplier: 1.65
+  m_BlendDistance: 0.25
+  m_HDR: 1
+  m_BoxProjection: 0
+  m_RenderDynamicObjects: 1
+  m_UseOcclusionCulling: 1
+  m_Importance: 5
+  m_CustomBakedTexture: {fileID: 0}
+--- !u!1 &2130000020
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2130000021}
+  - component: {fileID: 2130000022}
+  m_Layer: 0
+  m_Name: Armillary Capture 3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2130000021
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130000020}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.6, z: 22}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!215 &2130000022
+ReflectionProbe:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130000020}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Type: 0
+  m_Mode: 1
+  m_RefreshMode: 2
+  m_TimeSlicingMode: 0
+  m_Resolution: 256
+  m_UpdateFrequency: 0
+  m_BoxSize: {x: 6, y: 6, z: 6}
+  m_BoxOffset: {x: 0, y: 0, z: 0}
+  m_NearClip: 0.1
+  m_FarClip: 85
+  m_ShadowDistance: 25
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  m_IntensityMultiplier: 1.65
+  m_BlendDistance: 0.25
+  m_HDR: 1
+  m_BoxProjection: 0
+  m_RenderDynamicObjects: 1
+  m_UseOcclusionCulling: 1
+  m_Importance: 5
+  m_CustomBakedTexture: {fileID: 0}
+--- !u!1 &2130000030
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2130000031}
+  - component: {fileID: 2130000032}
+  m_Layer: 0
+  m_Name: Armillary Capture 4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2130000031
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130000030}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -22, y: 2.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!215 &2130000032
+ReflectionProbe:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130000030}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Type: 0
+  m_Mode: 1
+  m_RefreshMode: 2
+  m_TimeSlicingMode: 0
+  m_Resolution: 256
+  m_UpdateFrequency: 0
+  m_BoxSize: {x: 6, y: 6, z: 6}
+  m_BoxOffset: {x: 0, y: 0, z: 0}
+  m_NearClip: 0.1
+  m_FarClip: 85
+  m_ShadowDistance: 25
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  m_IntensityMultiplier: 1.65
+  m_BlendDistance: 0.25
+  m_HDR: 1
+  m_BoxProjection: 0
+  m_RenderDynamicObjects: 1
+  m_UseOcclusionCulling: 1
+  m_Importance: 5
+  m_CustomBakedTexture: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -12027,3 +12294,7 @@ SceneRoots:
   - {fileID: 2120000001}
   - {fileID: 2120000011}
   - {fileID: 2120000021}
+  - {fileID: 2130000001}
+  - {fileID: 2130000011}
+  - {fileID: 2130000021}
+  - {fileID: 2130000031}

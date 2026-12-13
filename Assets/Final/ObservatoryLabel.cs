@@ -10,17 +10,19 @@ namespace Astral
         public Vector3 offset;
         public float from, until;
         public int row;
-        public enum Anchor { Object, Planet, Star, Camera }
+        public enum Anchor { Object, Planet, Star, Camera, Mirror }
         public Anchor anchor;
         GUIStyle style;
         Camera view;
         SpiralSolarSystem system;
+        ArmillaryArray instruments;
         static Font font;
 
         void Start()
         {
             if(!tour) return;
             view=tour.GetComponent<Camera>();
+            if(anchor==Anchor.Mirror) instruments=GetComponent<ArmillaryArray>();
             if(anchor==Anchor.Planet) system=GetComponent<SpiralSolarSystem>();
         }
 
@@ -54,6 +56,8 @@ namespace Astral
             {
                 for(int i=0;i<transform.childCount;i++) Consider(transform.GetChild(i).position);
             }
+            else if(anchor==Anchor.Mirror && instruments && instruments.ReviewSphere)
+                Consider(instruments.ReviewSphere.position);
             else Consider(transform.TransformPoint(offset));
             pixel=chosen;
             return best<float.MaxValue;
@@ -79,13 +83,14 @@ namespace Astral
             float w=Mathf.Min(Screen.width-16,style.CalcSize(content).x+32);
             float x=Mathf.Clamp(p.x-w/2,8,Screen.width-w-8);
             float y=review ? Screen.height-p.y-h-20 : 10+row*(h+4);
+            if(review && anchor==Anchor.Mirror) y=Screen.height-h-32;
             y=Mathf.Clamp(y,8,Screen.height-h-8);
             Color saved=GUI.color;
             GUI.color=new Color(.025f,.045f,.12f,.92f);
             GUI.DrawTexture(new Rect(x,y,w,h),Texture2D.whiteTexture);
             GUI.color=new Color(.95f,.78f,.45f);
             GUI.DrawTexture(new Rect(x,y,3,h),Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(p.x-3,Screen.height-p.y-3,6,6),Texture2D.whiteTexture);
+            if(anchor!=Anchor.Mirror) GUI.DrawTexture(new Rect(p.x-3,Screen.height-p.y-3,6,6),Texture2D.whiteTexture);
             GUI.color=Color.white;
             GUI.Label(new Rect(x,y,w,h),content,style);
             GUI.color=saved;

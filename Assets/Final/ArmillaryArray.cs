@@ -5,7 +5,8 @@ namespace Astral
     [ExecuteAlways]
     public sealed class ArmillaryArray : MonoBehaviour
     {
-        public Material gold, ice;
+        public Material gold, mirror;
+        public Transform ReviewSphere { get; private set; }
         public Mesh sphere;
         Mesh torus;
         Transform group;
@@ -43,20 +44,29 @@ namespace Astral
             go.transform.localPosition=position;
             go.transform.localScale=Vector3.one*scale;
             go.AddComponent<MeshFilter>().sharedMesh=mesh;
-            go.AddComponent<MeshRenderer>().sharedMaterial=material;
+            // Ignore Raycast is visible to Main Camera but excluded from local cubemaps.
+            go.layer=2;
+            var renderer=go.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial=material;
+            if(material==mirror)
+            {
+                renderer.reflectionProbeUsage=UnityEngine.Rendering.ReflectionProbeUsage.Simple;
+                renderer.probeAnchor=go.transform;
+            }
             return go.transform;
         }
 
         void OnEnable()
         {
-            if(group || !sphere || !gold || !ice) return;
+            if(group || !sphere || !gold || !mirror) return;
             group=new GameObject("Four armillaries"){hideFlags=HideFlags.DontSave}.transform;
             group.SetParent(transform,false);
             torus=MakeRing();
             for(int i=0;i<4;i++)
             {
                 Vector3 c=Quaternion.Euler(0,i*90,0)*Vector3.right*22+Vector3.up*2.6f;
-                Part("Pole star",c,.82f,sphere,ice);
+                var globe=Part("Silver Mirror "+i,c,1.86f,sphere,mirror);
+                if(i==1) ReviewSphere=globe;
                 for(int j=0;j<3;j++)
                     rings[3*i+j]=Part("Celestial ring",c,1.82f-.38f*j,torus,gold);
             }

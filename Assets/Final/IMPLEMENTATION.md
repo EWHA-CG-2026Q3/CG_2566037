@@ -57,3 +57,30 @@ Unity 6000.3.23f1 / URP 17.3.0 / ProBuilder 6.1.4. 기준 커밋 073afd0. CG_기
 - C-602/C-652, C-504, C-578/C-766 — NightGarden.cs가 기존 비활성 StarCandleSpawner의 배치값(9m·36개)을 읽어 통합 메시를 만든다. 촛농·심지, Wick.shader의 위상별 불꽃 변형과 알파 혼합, 조명 4개. Meadow.shader는 잔디 끝과 꽃에 공간별 바람을 적용한다. 식생 중심은 반경 16.6~19.5m, 24.2~27.1m로 제한했다. 별은 발광 재질을 공유하고 개별 광원은 비활성화한다.
 - AI 사용 — ChatGPT Codex로 HLSL, C#, 절차적 좌표판 텍스처, 그래프·재질·프로필·씬 연결과 정적 검사 작성. 기존 수업·Mid 자료 외 신규 외부 에셋과 패키지 없음.
 - 정적 확인 — 프로젝트 GUID와 로컬 참조, 그래프 슬롯, 프로필, 12개 이름표 시간 범위, 16:9 곡선 경로 6,001표본, 기존 돔·PB·계단 보존. Unity Editor가 없어 실제 셰이더 컴파일, 데칼 투영, 반사 캡처, 효과 밝기, 조작·가림·프레임률은 확인하지 못했다. Game 뷰와 Console에서 확인 후 제출한다.
+
+## 실제 별자리 및 지상 반사 보완
+
+- Final/SkyFigures.cs가 Mid의 ConstellationDrawer를 Final 씬에서만 대체한다. 북두칠성(큰곰자리 일부), 카시오페이아자리, 오리온자리, 백조자리, 사자자리, 전갈자리, 쌍둥이자리, 황소자리. 적경·적위로 만든 단위 벡터를 각 도형의 중심 접평면에 정사영한 뒤 가로세로 동일 배율로 확대했다. 실제 천구상의 방향과 위치는 연출용으로 바꿨다. 기존 GL.LINES와 GL.Vertex, StarIce 공유 재질 유지. 별별 광원이나 Collider는 만들지 않는다.
+- 자료 출처 [Olaf Frohn, D3-Celestial constellations.lines.json](https://github.com/ofrohn/d3-celestial/blob/7e720a3de062059d4c5400a379146a601d9010e0/data/constellations.lines.json). 저자의 [출처 목록 3번](https://github.com/ofrohn/d3-celestial/blob/7e720a3de062059d4c5400a379146a601d9010e0/readme.md)은 [IAU 별자리 도표](https://www.iau.org/public/themes/constellations/)에 일부 선을 수정했다고 명시한다. 좌표·연결 데이터만 변환했으며 원본 모델이나 실행 코드를 가져오지 않았다. 데이터 저작권 및 조건은 아래와 같다.
+
+```
+Copyright (c) 2015, Olaf Frohn
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+### 혼천의 거울과 확인 구간
+
+- ArmillaryArray.cs / SilverMirror.mat — 반경 22m의 혼천의 4개에 URP Lit 은색 구체(지름 1.86m, Metallic 1, Smoothness 0.98, Emission 꺼짐)를 적용했다. 가장 작은 고리의 안쪽 반경 1.023m에서 구체 반경 0.93m를 빼면 약 9.3cm가 남는다. 기존 금속 고리와 받침, 두 조명 셰이더는 유지했다.
+- SummitReflection.cs — 정상 프로브는 유지한다. 각 구체 중심(y=2.6m)에 6m 정육면체 범위의 Realtime / Via Scripting 프로브를 배치했다. 남쪽 512, 나머지 256, HDR, 강도 1.65, 원거리 85m. 구체 렌더러는 Simple과 중심 앵커로 해당 위치를 사용한다. 기둥·관측소·지면은 포함하고 자기 반사와 회전 잔상을 막기 위해 구체와 고리는 Ignore Raycast 레이어로 분리해 지상 캡처 마스크에서 제외했다. 카메라와 URP 불투명 레이어는 이를 포함한다. 정상 촬영 후 각 위치를 한 번씩 순차 캡처한다. 공전 등 이후 움직임은 실시간으로 갱신하지 않는다.
+- ObservatoryTour.cs / ObservatoryLabel.cs — C 투어 0~2.65초에 남쪽 구체를 카메라가 안쪽에서 바라보도록 하고 실제 구체 Transform에 이름표를 연결했다. 12.5~15.5초에 북두칠성, 27.5~30초에 카메라 경로를 표시한다. 모든 12개 항목을 유지했다.
+- Codex로 좌표 변환·GL 선 연결·프로브 설정·투어 수정을 수행했다. 별 91개, 선분 87개, 씬 참조와 16:9 경로 6,001표본을 정적 검사했다. Unity 실행 시 실제 반사 선명도, 고리 가림과 GL 표시는 확인이 필요하다.

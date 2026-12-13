@@ -7,6 +7,7 @@ namespace Astral
     [RequireComponent(typeof(ReflectionProbe))]
     public sealed class SummitReflection : MonoBehaviour
     {
+        public ReflectionProbe[] ground;
         bool previous;
         void OnEnable()
         {
@@ -24,7 +25,17 @@ namespace Astral
             probe.mode=ReflectionProbeMode.Realtime;
             probe.refreshMode=ReflectionProbeRefreshMode.ViaScripting;
             probe.timeSlicingMode=ReflectionProbeTimeSlicingMode.AllFacesAtOnce;
-            probe.RenderProbe();
+            // One capture per position, never render all probes in the same frame.
+            int ticket=probe.RenderProbe();
+            foreach(var local in ground)
+            {
+                if(!local) continue;
+                for(int i=0;i<16 && ticket>=0 && !probe.IsFinishedRendering(ticket);i++)
+                    yield return null;
+                yield return null;
+                probe=local;
+                ticket=probe.RenderProbe();
+            }
         }
 
         void OnDisable()
