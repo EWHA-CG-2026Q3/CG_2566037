@@ -10476,6 +10476,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1076231984}
   - component: {fileID: 1076231983}
+  - component: {fileID: 2120000030}
   m_Layer: 0
   m_Name: CandleSpawner
   m_TagString: Untagged
@@ -10490,7 +10491,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1076231982}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e9ba19d572aa6924f9dd580cd8be9da7, type: 3}
   m_Name: 
@@ -10650,7 +10651,7 @@ MonoBehaviour:
   planets:
   - name: Planet_Red
     orbitRadius: 7
-    orbitSpeed: 50
+    orbitSpeed: 25.0
     size: 1
     planetMaterial: {fileID: 2100000, guid: cedeee39825274c428e5f85c3ddf4b51, type: 2}
     lightColor: {r: 0.9811321, g: 0.51840633, b: 0.1018156, a: 1}
@@ -10659,7 +10660,7 @@ MonoBehaviour:
     maxHeight: 15
     hasMoon: 1
     moonOrbitRadius: 1.8
-    moonOrbitSpeed: 150
+    moonOrbitSpeed: 75.0
     moonTiltAngle: {x: 15, y: 0, z: 30}
     moonSize: 0.3
     moonMaterial: {fileID: 0}
@@ -10673,7 +10674,7 @@ MonoBehaviour:
     moonCurrentAngle: 0
   - name: Planet_Blue
     orbitRadius: 10
-    orbitSpeed: -40
+    orbitSpeed: -20.0
     size: 1.2
     planetMaterial: {fileID: 2100000, guid: ba37d34eacb2a394791ab35b58dce09b, type: 2}
     lightColor: {r: 0.2, g: 0.6, b: 1, a: 1}
@@ -10682,7 +10683,7 @@ MonoBehaviour:
     maxHeight: 14
     hasMoon: 1
     moonOrbitRadius: 2.2
-    moonOrbitSpeed: -120
+    moonOrbitSpeed: -60.0
     moonTiltAngle: {x: -45, y: 0, z: 10}
     moonSize: 0.3
     moonMaterial: {fileID: 0}
@@ -10696,7 +10697,7 @@ MonoBehaviour:
     moonCurrentAngle: 0
   - name: Planet_Yellow
     orbitRadius: 13
-    orbitSpeed: 30
+    orbitSpeed: 15.0
     size: 1.5
     planetMaterial: {fileID: 2100000, guid: 3fac96aba1c131f4e8703d1805809e87, type: 2}
     lightColor: {r: 0.41289023, g: 0.11160556, b: 0.6226415, a: 1}
@@ -10705,7 +10706,7 @@ MonoBehaviour:
     maxHeight: 14
     hasMoon: 1
     moonOrbitRadius: 2.5
-    moonOrbitSpeed: 100
+    moonOrbitSpeed: 50.0
     moonTiltAngle: {x: 60, y: 0, z: -20}
     moonSize: 0.3
     moonMaterial: {fileID: 0}
@@ -11891,6 +11892,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 939b90e13c1c5de28f5d85974ce52fbf, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Astral.SummitReflection
+--- !u!114 &2120000030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076231982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54952b30f86a578699f2d09637e1eb0a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.NightGarden
+  garden: {fileID: 2100000, guid: a3bfb255aaec5e44b71365f687db8055, type: 2}
+  fire: {fileID: 2100000, guid: 0afe81a747d454369c1b24eeb92b7f1d, type: 2}
+  starlight: {fileID: 2100000, guid: 583754f5aaac5a94b332b327a8a4f07c, type: 2}
+  constellation: {fileID: 1909726642}
+  layout: {fileID: 1076231983}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
