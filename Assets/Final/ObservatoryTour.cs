@@ -29,10 +29,13 @@ namespace Astral
         }
 
         static readonly Shot[] path = {
-            new Shot( 0,19,1.7f,-106, 0,6,0,62),
-            new Shot( 4,18.7f,4,-88, 0,8,0,62),
-            new Shot( 8,18.7f,10,-68, 0,9,0,68),
-            new Shot(11,19,16,-55, 0,17,-4,67),
+            new Shot( 0,30,3.3f,-108, -5.7f,4,-21,58),
+            new Shot( 2,26,5,-101, -5,3.8f,-20,62),
+            new Shot( 4,21.4f,6.5f,-98, -2,.4f,-12.6f,57),
+            new Shot( 5.35f,19,5.5f,-96, -2,.3f,-12.6f,59),
+            new Shot( 7,18.5f,4.9f,-88, 0,6,0,62),
+            new Shot(10,18.7f,10,-68, 0,9,0,68),
+            new Shot(12,19,16,-55, 0,16,-4,67),
             new Shot(14,19,21,-42, 0,25.5f,-9,55),
             new Shot(17,17,22,-23, 1,19,0,54),
             new Shot(20,12,20,-9, 2,18.2f,0,58),
@@ -87,7 +90,12 @@ namespace Astral
                 Touring=true;
                 Seconds=0;
             }
-            else if(Touring) Seconds+=Time.deltaTime;
+            else if(Touring)
+            {
+                float before=Seconds;
+                Seconds+=Time.deltaTime;
+                if(before<30 && Seconds>=30) Labels=false;
+            }
             if(!Touring) return;
             if(Seconds>=path[path.Length-1].time) Restore();
             else Sample();

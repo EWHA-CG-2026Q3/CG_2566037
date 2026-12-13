@@ -534,6 +534,7 @@ GameObject:
   - component: {fileID: 1051565245}
   - component: {fileID: 1051565244}
   - component: {fileID: 2110000007}
+  - component: {fileID: 2120000043}
   m_Layer: 0
   m_Name: PB_Telescope
   m_TagString: Untagged
@@ -10527,6 +10528,7 @@ GameObject:
   - component: {fileID: 1204893474}
   - component: {fileID: 1204893473}
   - component: {fileID: 2110000002}
+  - component: {fileID: 2120000040}
   m_Layer: 0
   m_Name: AstrologerStair
   m_TagString: Untagged
@@ -11368,6 +11370,7 @@ GameObject:
   - component: {fileID: 2100000043}
   - component: {fileID: 2100000044}
   - component: {fileID: 2100000045}
+  - component: {fileID: 2120000041}
   m_Layer: 0
   m_Name: StarBeaconPillars
   m_TagString: Untagged
@@ -11587,8 +11590,8 @@ MonoBehaviour:
   tour: {fileID: 2110000000}
   caption: "[기말] ⑥ 카메라 경로: 관측 투어"
   offset: {x: 0, y: 0, z: 0}
-  from: 0
-  until: 2.5
+  from: 2.1
+  until: 3.9
   row: 0
   anchor: 3
 --- !u!114 &2110000002
@@ -11606,8 +11609,8 @@ MonoBehaviour:
   tour: {fileID: 2110000000}
   caption: "[중간] ① 반복문 메시: 나선형 계단"
   offset: {x: 0, y: 7, z: -4}
-  from: 2.5
-  until: 6
+  from: 6
+  until: 8
   row: 1
   anchor: 0
 --- !u!114 &2110000003
@@ -11625,8 +11628,8 @@ MonoBehaviour:
   tour: {fileID: 2110000000}
   caption: "[중간] ④ 변환: 행성과 위성"
   offset: {x: 0, y: 0, z: 0}
-  from: 6
-  until: 11
+  from: 10
+  until: 12.5
   row: 2
   anchor: 1
 --- !u!114 &2110000004
@@ -11644,8 +11647,8 @@ MonoBehaviour:
   tour: {fileID: 2110000000}
   caption: "[중간] 추가 요소 (③ OpenGL 프로그래밍): 별자리"
   offset: {x: 0, y: 0, z: 0}
-  from: 11
-  until: 16
+  from: 12.5
+  until: 15.5
   row: 3
   anchor: 2
 --- !u!114 &2110000005
@@ -11663,8 +11666,8 @@ MonoBehaviour:
   tour: {fileID: 2110000000}
   caption: "[기말] 코드 메시: 관측 플랫폼"
   offset: {x: 5.9, y: -0.15, z: -1.5}
-  from: 16
-  until: 20
+  from: 17.5
+  until: 20.5
   row: 4
   anchor: 0
 --- !u!114 &2110000006
@@ -11682,7 +11685,7 @@ MonoBehaviour:
   tour: {fileID: 2110000000}
   caption: "[기말] ⑥ 곡면 메시: 반구형 돔"
   offset: {x: 0, y: 3.6, z: -3.8}
-  from: 20
+  from: 20.5
   until: 25
   row: 5
   anchor: 0
@@ -11702,7 +11705,7 @@ MonoBehaviour:
   caption: "[기말] ProBuilder 메시: 천체 망원경"
   offset: {x: 0, y: 1.42, z: 0}
   from: 25
-  until: 30
+  until: 27.5
   row: 6
   anchor: 0
 --- !u!1 &2120000000
@@ -11715,6 +11718,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2120000001}
   - component: {fileID: 2120000002}
+  - component: {fileID: 2120000044}
   m_Layer: 0
   m_Name: Astral Night
   m_TagString: Untagged
@@ -11764,6 +11768,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2120000011}
   - component: {fileID: 2120000012}
+  - component: {fileID: 2120000042}
   m_Layer: 0
   m_Name: Celestial Dial
   m_TagString: Untagged
@@ -11909,6 +11914,101 @@ MonoBehaviour:
   starlight: {fileID: 2100000, guid: 583754f5aaac5a94b332b327a8a4f07c, type: 2}
   constellation: {fileID: 1909726642}
   layout: {fileID: 1076231983}
+--- !u!114 &2120000040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1204893472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
+  tour: {fileID: 2110000000}
+  caption: "[기말] ⑤ 조명 1: 계단의 Half Lambert와 림 조명"
+  offset: {x: 2.5, y: 8, z: -3}
+  from: 8
+  until: 10
+  row: 7
+  anchor: 0
+--- !u!114 &2120000041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100000040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
+  tour: {fileID: 2110000000}
+  caption: "[기말] ⑤ 조명 2: 별빛 기둥의 Blinn-Phong과 발광"
+  offset: {x: -5.694, y: 3.6, z: -21.25}
+  from: 0
+  until: 2.1
+  row: 8
+  anchor: 0
+--- !u!114 &2120000042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
+  tour: {fileID: 2110000000}
+  caption: "[심화] 데칼: 천체 좌표판"
+  offset: {x: 0, y: 0, z: 0}
+  from: 3.9
+  until: 6
+  row: 9
+  anchor: 0
+--- !u!114 &2120000043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051565242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
+  tour: {fileID: 2110000000}
+  caption: "[심화] 반사: 망원경의 황동 경통"
+  offset: {x: 0.45, y: 1.67, z: 0}
+  from: 27.5
+  until: 30
+  row: 10
+  anchor: 0
+--- !u!114 &2120000044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
+  tour: {fileID: 2110000000}
+  caption: "[심화] 포스트프로세싱: 별빛 보정과 비네트"
+  offset: {x: 0, y: 0, z: 0}
+  from: 15.5
+  until: 17.5
+  row: 11
+  anchor: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

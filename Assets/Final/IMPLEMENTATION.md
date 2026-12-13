@@ -33,3 +33,27 @@ Unity 6000.3.23f1 / URP 17.3.0 / ProBuilder 6.1.4. 기준 커밋 073afd0. CG_기
 - ObservatoryLabel.cs — S30 원본을 확보하지 못해 기말 안내의 형식과 L 토글을 직접 구현했다. 일곱 대상에 컴포넌트를 연결했다. L을 켜고 C를 누르면 0~30초에 카메라, 계단, 행성·위성, GL 별자리, 플랫폼, 돔, 망원경 순으로 표시한다. 30초에 L을 다시 누르면 이름표 없는 투어가 이어진다. 자유 이동과 후반부에는 L로 화면 범위 안의 대상 목록을 전환한다.
 - 양방향 돔 충돌 코드와 씬의 기존 컴포넌트를 유지했다. 신규 패키지·외부 에셋 없음. Codex로 스크립트와 씬 연결을 작성했다. 16:9 경로 6,001개 표본, 씬 참조와 GUID를 정적 검사했다. Unity 컴파일·실제 입력·가림·글꼴·영상은 미확인이다.
 - 후속 연출에 통합할 항목 — 기존 촛불의 불꽃과 촛농·조명(C-602/C-652), 국소 잔디·발광 꽃·바람(C-652/C-504), 계단과 외곽의 별빛 입자, 금속·유리 반사와 후처리. 필수 조명 2종과 심화 효과는 적용 후 해당 대상에 이름표를 연결하고 확인 구간을 재분배한다. 이번 단계에서는 미구현 효과의 이름표를 표시하지 않는다.
+
+## 제출용 통합본 · 108d722 이후
+
+이 절이 위 단계별 중간 수치와 미완료 목록을 갱신한다. CG_기말안내.pdf 기준으로 구현을 대조했다. 아래 표는 코드와 씬의 연결 상태이며 Unity 실행 결과는 별도 확인이 필요하다.
+
+| 평가 항목 | 대상 및 근거 |
+|---|---|
+| [중간] ① 반복문 메시 | AstrologerStair. Mid의 반복문으로 90단, 반경 5m, 720°를 생성한다. |
+| [중간] ④ 변환 | SolarSystemManager / ObservatoryOrbits.cs → Mid/SolarSystemSpawner.cs. 행성 이동·회전·반경과 위성의 기울기·공전을 행렬로 합성한다. C-652에 따라 공전 각속도만 절반으로 조절했다. 별도 자전 코드를 추가하지 않았다. |
+| [중간] 추가 요소 (③ OpenGL 프로그래밍) | ConstellationManager / Mid/ConstellationDrawer.cs의 GL.LINES와 GL.Vertex. C-578에 따라 소프트웨어 래스터화로 세지 않는다. |
+| [기말] 코드 메시 | ObservatoryPlatform.cs + ObservatorySurface.cs. S17·S19. segments 12에서 개방부 경계 포함 29구간 × 16 + 절단면·난간 14 = 478삼각형. 면 분할, UV, 탄젠트와 Marble의 Stone·Relief·Cavity 맵을 유지한다. |
+| [기말] ProBuilder 메시 | PB_Telescope 한 개. S26 / TelescopeMount.cs의 원기둥 끝 10회, 받침 5회 돌출과 정점 이동. 저장된 본체·충돌체 보존. 여기까지 일반 오브젝트 5개다. |
+| [기말] ⑤ 조명 1 | S19·S20 / MoonlitStair → LunarStone.shader. 텍스처에 (0.5 N·L + 0.5)²와 청색 음영을 곱하고 (1−sat(N·V))^p 림을 더한다. |
+| [기말] ⑤ 조명 2 | BeaconGold → OrreryMetal.shader. 기둥·혼천의에 H=normalize(L+V), sat(N·H)^s 반사광, 입사광에 따른 감쇠와 금빛 자체 발광을 합산한다. 반사 대상 Brass는 URP Lit으로 유지한다. |
+| [기말] ⑥ 곡면 메시 | S23 / ObservatoryDome.cs. 48×16 타원 반구와 단일 극점, 60° 입구. 일반 5개와 별도이며 양방향 충돌을 유지한다. |
+| [기말] ⑥ 카메라 경로 | S22 / ObservatoryTour.cs. 60초 투어에 기둥과 데칼을 보는 초반 제어점을 추가했다. C로 복귀한다. |
+| [심화] 데칼 | S25 / Celestial Dial. 별자리와 120개 눈금의 512² RGBA PNG를 직접 계산했다. CelestialDial.shadergraph의 UV0 샘플 RGB·A를 데칼 색·투명도에 연결했다. S25에서 데칼 타깃 직렬화, S15에서 텍스처 노드 형식을 참조했다. 전용 재질과 5.8m 정사각형 URP Projector를 사용한다. 기존 PC·Mobile 렌더러 목록의 인덱스 1을 Main Camera에서만 선택했다. |
+| [심화] 반사 | S25 / Summit Reflections + SummitReflection.cs. 정상 15×9×15m, HDR 256, 박스 투영. Play 시작 2프레임 후 한 번 환경을 캡처하며 종료 시 기존 품질 플래그를 복원한다. PB_Telescope의 Brass 금속도 0.78, 매끄러움 0.84와 돔 Glass가 대상이다. VFX Graph는 선택하지 않았다. |
+| [심화] 포스트프로세싱 | S28 / Astral Night → AstralNight.asset. 새 Global Volume Profile에 ACES, 노출 −0.1, 대비 +7, 채도 +4, 푸른 필터, 비네트 0.19, Bloom 1.08/0.56을 설정했다. HDR·Post Processing 활성화. |
+
+- ObservatoryLabel.cs는 S30 원본을 확보하지 못해 안내문에 맞춰 직접 작성했다. Play에서 L 다음 C를 누르면 첫 30초에 12개 이름표를 순서대로 표시하고 30초에 숨긴다. 이후 L로 다시 켤 수 있다.
+- C-602/C-652, C-504, C-578/C-766 — NightGarden.cs가 기존 비활성 StarCandleSpawner의 배치값(9m·36개)을 읽어 통합 메시를 만든다. 촛농·심지, Wick.shader의 위상별 불꽃 변형과 알파 혼합, 조명 4개. Meadow.shader는 잔디 끝과 꽃에 공간별 바람을 적용한다. 식생 중심은 반경 16.6~19.5m, 24.2~27.1m로 제한했다. 별은 발광 재질을 공유하고 개별 광원은 비활성화한다.
+- AI 사용 — ChatGPT Codex로 HLSL, C#, 절차적 좌표판 텍스처, 그래프·재질·프로필·씬 연결과 정적 검사 작성. 기존 수업·Mid 자료 외 신규 외부 에셋과 패키지 없음.
+- 정적 확인 — 프로젝트 GUID와 로컬 참조, 그래프 슬롯, 프로필, 12개 이름표 시간 범위, 16:9 곡선 경로 6,001표본, 기존 돔·PB·계단 보존. Unity Editor가 없어 실제 셰이더 컴파일, 데칼 투영, 반사 캡처, 효과 밝기, 조작·가림·프레임률은 확인하지 못했다. Game 뷰와 Console에서 확인 후 제출한다.
