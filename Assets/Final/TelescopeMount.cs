@@ -20,6 +20,10 @@ namespace Astral
             {
                 body.name = "PB_Telescope";
                 body.transform.SetParent(transform,false);
+                if (body.GetComponent<MeshCollider>() == null)
+                {
+                    body.gameObject.AddComponent<MeshCollider>();
+                }
                 body.GetComponent<MeshRenderer>().sharedMaterials = new[]{brass,bronze,lens};
                 foreach (var f in body.faces) f.submeshIndex=1;
                 var p = body.positions;
@@ -90,7 +94,11 @@ namespace Astral
                 Foot(.17f,.13f,1);
                 Foot(.065f,.36f,0);
                 Foot(0,.36f,1);
-                var collider=body.GetComponent<MeshCollider>() ?? body.gameObject.AddComponent<MeshCollider>();
+                var collider = body.GetComponent<MeshCollider>();
+                if (collider == null)
+                {
+                    collider = body.gameObject.AddComponent<MeshCollider>();
+                }
                 collider.sharedMesh=body.GetComponent<MeshFilter>().sharedMesh;
                 return true;
             }
