@@ -533,6 +533,7 @@ GameObject:
   - component: {fileID: 1051565246}
   - component: {fileID: 1051565245}
   - component: {fileID: 1051565244}
+  - component: {fileID: 2110000007}
   m_Layer: 0
   m_Name: PB_Telescope
   m_TagString: Untagged
@@ -10524,6 +10525,7 @@ GameObject:
   - component: {fileID: 1204893475}
   - component: {fileID: 1204893474}
   - component: {fileID: 1204893473}
+  - component: {fileID: 2110000002}
   m_Layer: 0
   m_Name: AstrologerStair
   m_TagString: Untagged
@@ -10625,6 +10627,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1320431652}
   - component: {fileID: 1320431651}
+  - component: {fileID: 2110000003}
   m_Layer: 0
   m_Name: SolarSystemManager
   m_TagString: Untagged
@@ -10868,6 +10871,8 @@ GameObject:
   - component: {fileID: 1881972405}
   - component: {fileID: 1881972404}
   - component: {fileID: 1881972407}
+  - component: {fileID: 2110000000}
+  - component: {fileID: 2110000001}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -11003,6 +11008,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1909726642}
   - component: {fileID: 1909726641}
+  - component: {fileID: 2110000004}
   m_Layer: 0
   m_Name: ConstellationManager
   m_TagString: Untagged
@@ -11050,6 +11056,7 @@ GameObject:
   - component: {fileID: 2100000003}
   - component: {fileID: 2100000004}
   - component: {fileID: 2100000005}
+  - component: {fileID: 2110000005}
   m_Layer: 0
   m_Name: ObservatoryPlatform
   m_TagString: Untagged
@@ -11179,6 +11186,7 @@ GameObject:
   - component: {fileID: 2100000013}
   - component: {fileID: 2100000014}
   - component: {fileID: 2100000015}
+  - component: {fileID: 2110000006}
   m_Layer: 0
   m_Name: ObservatoryDome
   m_TagString: Untagged
@@ -11550,6 +11558,152 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.04, y: 60, z: 0.02}
   m_Center: {x: 0, y: 25, z: -1.5}
+--- !u!114 &2110000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881972403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a78f9bfbed255dfb42680e692db9c32, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryTour
+  walker: {fileID: 707884294}
+--- !u!114 &2110000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881972403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
+  tour: {fileID: 2110000000}
+  caption: "[기말] ⑥ 카메라 경로: 관측 투어"
+  offset: {x: 0, y: 0, z: 0}
+  from: 0
+  until: 2.5
+  row: 0
+  anchor: 3
+--- !u!114 &2110000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1204893472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
+  tour: {fileID: 2110000000}
+  caption: "[중간] ① 반복문 메시: 나선형 계단"
+  offset: {x: 0, y: 7, z: -4}
+  from: 2.5
+  until: 6
+  row: 1
+  anchor: 0
+--- !u!114 &2110000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1320431650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
+  tour: {fileID: 2110000000}
+  caption: "[중간] ④ 변환: 행성과 위성"
+  offset: {x: 0, y: 0, z: 0}
+  from: 6
+  until: 11
+  row: 2
+  anchor: 1
+--- !u!114 &2110000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1909726640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
+  tour: {fileID: 2110000000}
+  caption: "[중간] 추가 요소 (③ OpenGL 프로그래밍): 별자리"
+  offset: {x: 0, y: 0, z: 0}
+  from: 11
+  until: 16
+  row: 3
+  anchor: 2
+--- !u!114 &2110000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
+  tour: {fileID: 2110000000}
+  caption: "[기말] 코드 메시: 관측 플랫폼"
+  offset: {x: 5.9, y: -0.15, z: -1.5}
+  from: 16
+  until: 20
+  row: 4
+  anchor: 0
+--- !u!114 &2110000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
+  tour: {fileID: 2110000000}
+  caption: "[기말] ⑥ 곡면 메시: 반구형 돔"
+  offset: {x: 0, y: 3.6, z: -3.8}
+  from: 20
+  until: 25
+  row: 5
+  anchor: 0
+--- !u!114 &2110000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051565242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc98391452458ae88f993f12c7c00da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Astral.ObservatoryLabel
+  tour: {fileID: 2110000000}
+  caption: "[기말] ProBuilder 메시: 천체 망원경"
+  offset: {x: 0, y: 1.42, z: 0}
+  from: 25
+  until: 30
+  row: 6
+  anchor: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
